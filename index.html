@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<!--  Smart Google-Dork Generator v6.0  -->
+<!--  تصميم مظلم متكامل – يعمل بدون سيرفر      -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أداة البحث المتقدم | Google Dorks</title>
+<style>
+/*=============================================*/
+/*  1- VARIABLES & BASE (Dark Theme)        */
+/*=============================================*/
+:root{
+  --bg:#121212; --surface:#1e1e1e; --primary:#00e5ff;
+  --text:#e0e0e0; --muted:#888; --radius:12px;
+  --font:"Tajawal",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;}
+a{color:var(--primary);text-decoration:none;}
+/*=============================================*/
+/*  2- LAYOUT                                */
+/*=============================================*/
+header{text-align:center;padding:25px 15px;background:var(--surface);border-bottom:1px solid #333;}
+header h1{font-size:28px;font-weight:700;letter-spacing:1px;}
+main{max-width:900px;margin:30px auto;padding:0 15px;}
+section{background:var(--surface);border-radius:var(--radius);padding:20px;margin-bottom:25px;box-shadow:0 4px 12px rgba(0,0,0,.4);}
+.section-title{font-size:18px;margin-bottom:15px;font-weight:600;display:flex;align-items:center;gap:8px;}
+/*=============================================*/
+/*  3- FORM ELEMENTS                         */
+/*=============================================*/
+.grid{display:grid;gap:15px;}
+.cols-2{grid-template-columns:1fr 1fr;}
+label{font-size:14px;color:var(--muted);}
+input,select,textarea{width:100%;padding:10px;border:none;border-radius:var(--radius);background:#2a2a2a;color:var(--text);font-size:14px;transition:.2s;}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--primary);}
+textarea{resize:vertical;min-height:100px;}
+/*=============================================*/
+/*  4- BUTTONS                               */
+/*=============================================*/
+.btn-group{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;}
+.btn{padding:12px 24px;border:none;border-radius:var(--radius);font-size:16px;font-weight:600;cursor:pointer;transition:.3s;}
+.primary{background:var(--primary);color:#000;}
+.primary:hover{filter:brightness(1.1);}
+.secondary{background:#333;color:var(--text);}
+.secondary:hover{background:#444;}
+/*=============================================*/
+/*  5- ADVANCED SECTION (Collapsible)        */
+/*=============================================*/
+#advanced{display:none;margin-top:15px;}
+.toggle-adv{width:100%;text-align:left;background:#252525;border-radius:var(--radius);padding:10px 15px;font-size:15px;display:flex;align-items:center;justify-content:space-between;}
+.toggle-adv::after{content:"▼";font-size:12px;transition:.3s;}
+.toggle-adv.active::after{transform:rotate(180deg);}
+/*=============================================*/
+/*  6- OUTPUT & COPY                         */
+/*=============================================*/
+.output-area{background:#0d0d0d;border:1px solid #333;border-radius:var(--radius);padding:15px;font-family:'Courier New',monospace;font-size:14px;white-space:pre-wrap;word-break:break-all;position:relative;}
+.copy-btn{position:absolute;top:10px;right:10px;background:var(--primary);color:#000;border:none;padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;}
+.copy-btn:hover{filter:brightness(1.15);}
+/*=============================================*/
+/*  7- RESPONSIVENESS                        */
+/*=============================================*/
+@media(max-width:600px){.cols-2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!--==================== HEADER ====================-->
+<header>
+  <h1>أداة البحث المتقدم | Google Dorks</h1>
+  <p style="color:#aaa;font-size:14px;margin-top:8px;">جميع أوامر Google الاحترافية في واجهة واحدة</p>
+</header>
+
+<!--==================== MAIN FORM ====================-->
+<main>
+  <!-- القسم الأساسي -->
+  <section>
+    <h2 class="section-title">الإدخال الأساسي</h2>
+    <div class="grid">
+      <div>
+        <label>الكلمة/العبارة الرئيسية</label>
+        <input id="keyword" type="text" placeholder="مثال: machine learning">
+      </div>
+      <div>
+        <label>كلمات يجب استبعادها (-keyword)</label>
+        <input id="exclude" type="text" placeholder="مثال: deepfake">
+      </div>
+    </div>
+    <button class="toggle-adv" onclick="toggleAdvanced()">خيارات متقدمة</button>
+  </section>
+
+  <!-- الخيارات المتقدمة (مطوية) -->
+  <section id="advanced">
+    <h2 class="section-title">خيارات متقدمة</h2>
+    <div class="grid cols-2">
+      <div>
+        <label>الموقع المستهدف (site:)</label>
+        <input id="site" type="text" placeholder="مثال: edu">
+      </div>
+      <div>
+        <label>نوع الملف (filetype:)</label>
+        <select id="filetype">
+          <option value="">-- اختر --</option>
+          <option value="pdf">PDF</option>
+          <option value="doc">DOC</option>
+          <option value="xlsx">XLSX</option>
+          <option value="ppt">PPT</option>
+          <option value="txt">TXT</option>
+          <option value="sql">SQL</option>
+          <option value="py">Python</option>
+          <option value="env">ENV</option>
+        </select>
+      </div>
+      <div>
+        <label>كلمات في العنوان (intitle:)</label>
+        <input id="intitle" type="text" placeholder="مثال: introduction">
+      </div>
+      <div>
+        <label>نص داخل الصفحة (intext:)</label>
+        <input id="intext" type="text" placeholder="مثال: confidential">
+      </div>
+      <div>
+        <label>رابط يحتوي على (inurl:)</label>
+        <input id="inurl" type="text" placeholder="مثال: machine-learning">
+      </div>
+      <div>
+        <label>لغة النتائج (lr:)</label>
+        <select id="lang">
+          <option value="">-- أي لغة --</option>
+          <option value="lang_ar">العربية</option>
+          <option value="lang_en">الإنجليزية</option>
+          <option value="lang_fr">الفرنسية</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- خيارات المحركات -->
+    <div class="grid cols-2" style="margin-top:15px;">
+      <div>
+        <label>محرك البحث</label>
+        <select id="engine">
+          <option value="google">Google</option>
+          <option value="bing">Bing</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+        </select>
+      </div>
+      <div>
+        <label>عدد النتائج (numRange)</label>
+        <input id="numRange" type="text" placeholder="مثال: 10..50">
+      </div>
+    </div>
+
+    <!-- خيارات إضافية -->
+    <div style="margin-top:15px;">
+      <label><input type="checkbox" id="exact"> بحث حرفي دقيق ("")</label>
+      <label style="margin-right:15px;"><input type="checkbox" id="scholar"> Google Scholar</label>
+      <label style="margin-right:15px;"><input type="checkbox" id="github"> GitHub (Repos/Code)</label>
+    </div>
+  </section>
+
+  <!-- أزرار التوليد والنتائج -->
+  <section>
+    <h2 class="section-title">النتائج</h2>
+    <div class="output-area" id="output"></div>
+    <div class="btn-group">
+      <button class="btn primary" onclick="generateAndOpen()">توليد وفتح البحث</button>
+      <button class="btn secondary" onclick="copyQuery()">نسخ جملة البحث</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  //=============================================
+  //  JAVASCRIPT LOGIC
+  //=============================================
+
+  // 1. Helper Functions
+  const val = id => document.getElementById(id).value.trim();
+  const checked = id => document.getElementById(id).checked;
+  const escapeQ = str => str.replace(/"/g, '\\"'); // Escape quotes for intitle/intext/inurl
+
+  // 2. Toggle Advanced Options
+  function toggleAdvanced() {
+    const adv = document.getElementById('advanced');
+    const btn = document.querySelector('.toggle-adv');
+    adv.style.display = adv.style.display === 'none' || adv.style.display === '' ? 'block' : 'none';
+    btn.classList.toggle('active');
+  }
+
+  // 3. Build Search Query
+  function buildQuery() {
+    let kw = escapeQ(val('keyword'));
+    if (!kw) return '';
+
+    let q = checked('exact') ? `"${kw}"` : kw;
+    let site = val('site'),
+      file = val('filetype'),
+      title = val('intitle'),
+      txt = val('intext'),
+      url = val('inurl');
+    let ex = val('exclude'),
+      lang = val('lang'),
+      num = val('numRange'),
+      engine = val('engine');
+    let scholar = checked('scholar'),
+      github = checked('github');
+
+    // 1. GitHub Logic
+    if (github) {
+      q = (file ? `ext:${file} ` : '') + q;
+      q = `site:github.com ${q}`;
+      if (title) q += ` intitle:"${escapeQ(title)}"`;
+      if (url) q += ` inurl:"${escapeQ(url)}"`;
+      return q.trim();
+    }
+
+    // 2. Google Scholar Logic
+    if (scholar) {
+      q = `site:scholar.google.com ${q}`;
+      if (file) q += ` filetype:${file}`;
+      return q.trim();
+    }
+
+    // 3. General Search Operators
+    if (site) q += ` site:${site}`;
+    if (file) q += ` filetype:${file}`;
+    if (title) q += ` intitle:"${escapeQ(title)}"`;
+    if (txt) q += ` intext:"${escapeQ(txt)}"`;
+    if (url) q += ` inurl:${escapeQ(url)}`;
+    if (ex) q += ` -${ex}`;
+    if (lang) q += ` lr:${lang}`;
+    if (num) q += ` numrange:${num}`;
+
+    return q.trim();
+  }
+
+  // 4. Generate and Open
+  function generateAndOpen() {
+    const query = buildQuery();
+    const engine = val('engine');
+    let url = '';
+
+    if (!query) {
+      document.getElementById('output').textContent = 'الرجاء إدخال كلمة مفتاحية.';
+      return;
+    }
+
+    // Determine the base URL based on the selected engine
+    if (engine === 'google' || checked('scholar')) {
+      url = checked('scholar') ? 'https://scholar.google.com/scholar?q=' : 'https://www.google.com/search?q=';
+    } else if (engine === 'bing') {
+      url = 'https://www.bing.com/search?q=';
+    } else if (engine === 'duckduckgo') {
+      url = 'https://duckduckgo.com/?q=';
+    }
+
+    const fullUrl = url + encodeURIComponent(query);
+    document.getElementById('output').textContent = query;
+    window.open(fullUrl, '_blank');
+  }
+
+  // 5. Copy Query
+  function copyQuery() {
+    const queryText = document.getElementById('output').textContent;
+    if (queryText && queryText !== 'الرجاء إدخال كلمة مفتاحية.') {
+      navigator.clipboard.writeText(queryText).then(() => {
+        const output = document.getElementById('output');
+        const originalText = output.textContent;
+        output.textContent = 'تم نسخ جملة البحث بنجاح!';
+        setTimeout(() => {
+          output.textContent = originalText;
+        }, 1500);
+      }).catch(err => {
+        alert('فشل النسخ. يرجى النسخ يدويًا.');
+      });
+    }
+  }
+
+  // Initial setup: Generate query on load
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('output').textContent = 'اضغط "توليد وفتح البحث" للبدء.';
+  });
+</script>
+</body>
+</html>
